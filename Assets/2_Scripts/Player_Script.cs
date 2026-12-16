@@ -7,6 +7,7 @@ public class Player_Script : MonoBehaviour
 	[SerializeField] private Rigidbody2D rigid = null;
 	[SerializeField] private Animator anim = null;
 	private float currentJumpPower = 1f;
+	private Platform_Script landingPlatformClass;
 	public void Init_Func()
 	{
 
@@ -54,6 +55,19 @@ public class Player_Script : MonoBehaviour
 		if(_col.transform.parent.TryGetComponent(out Platform_Script _platformClass) == true)
 		{
 			_platformClass.OnLandding_Func();
+
+			if(this.landingPlatformClass != _platformClass)
+			{
+				this.landingPlatformClass = _platformClass;
+
+				// 점프 이전 플랫폼 != 점프 이후 클래스
+				ScoreSystem_Manager.Instance.AddBonus_Func(DataBase_Manager.Instance.bonusValue, this.transform.position);
+			}
+			else
+			{
+				// 점프 이전 플랫폼 == 점프 이후 클래스
+				ScoreSystem_Manager.Instance.OnResetBonus_Func();
+			}
 		}
 	}
 }

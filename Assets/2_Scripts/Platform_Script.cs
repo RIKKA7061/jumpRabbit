@@ -5,7 +5,7 @@ using UnityEngine;
 public class Platform_Script : MonoBehaviour
 {
     [SerializeField] private BoxCollider2D col = null;
-    [SerializeField] private SpriteRenderer srdr = null;
+    //[SerializeField] private SpriteRenderer srdr = null;
     [SerializeField] private int score; // 플랫폼 별 점수
 
     public float GetHalfSizeX => this.col.size.x * .5f;

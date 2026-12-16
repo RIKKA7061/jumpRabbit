@@ -4,6 +4,8 @@ using UnityEngine;
 
 public static class Extension_C
 {
+	// 확장함수
+
 	private const string format0N0 = "{0:N0}";
 	private const string format0N1 = "{0:N1}";
 	private const string format0N2 = "{0:N2}";
@@ -33,5 +35,10 @@ public static class Extension_C
 		{
 			return string.Format(format0N0, _value);
 		}
+	}
+
+	public static string ToString_Percent_Func(this float _value)
+	{
+		return (_value * 100f).ToString_Func() + "%";
 	}
 }

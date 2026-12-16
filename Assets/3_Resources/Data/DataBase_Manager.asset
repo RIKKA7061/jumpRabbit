@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d16191401daa4b4e8a9f0ffda8fe974, type: 3}
   m_Name: DataBase_Manager
   m_EditorClassIdentifier: 
+  scoreColor: {r: 1, g: 1, b: 1, a: 0}
+  bonusColor: {r: 1, g: 0.46219245, b: 0, a: 0}
   jumpPower: 15
   largePlatformClassArr:
   - {fileID: 5868598522269301262, guid: f84e57d3e1742a94d9ecc07011abb161, type: 3}
@@ -54,5 +56,6 @@ MonoBehaviour:
     - 1
   gapIntervalMin: 1
   gapIntervalMax: 2
+  bonusValue: 0.05
   followSpeed: 5
   arriveDist: 0.1
